@@ -30,3 +30,10 @@ Output: 2,335 buildings, 432 road features, 104 water features, 50 bridge-tagged
 Source: © OpenStreetMap contributors, https://www.openstreetmap.org/copyright. Database licensed under ODbL 1.0, https://opendatacommons.org/licenses/odbl/1-0/. The processed dataset is a derived OSM database under the same licence. Source extraction date/tool were not supplied and are unknown; individual source tags (including BAG/3DBAG height provenance) remain in the original file. The importer records the source SHA-256 for reproducibility. No new retrieval date is claimed.
 
 Validation: TypeScript/production build and numerical camera regression pass. Offline data checks verify bounds, feature counts, non-empty valid polygons and deterministic re-import. Browser interaction tests were not executed. Existing Vite >500 kB bundle warning remains. Rendering uses flat bridge overlays; terrain elevation and bridge engineering details are not modelled. No simulation or gameplay.
+
+## V0.1.3 — Visual customization
+Six editable neutral colors default to background #202020, ground #303030, water #181818, roads #505050, facades #555555 and roofs #757575. Building height starts at 20%; directional lighting is reduced for gentler shadows. Every slider displays its value. The scrollable settings panel can be collapsed; interface text uses higher neutral contrast.
+
+Colors, shadow strength, building brightness and height scale persist in localStorage under `zombie-sandbox.visual.v1`. Camera position and navigation settings are not persisted. Reset Visual Settings restores graphic defaults without changing the camera. Invalid stored fields fall back to defaults; numeric fields are bounded. If browser storage is blocked or full, controls remain usable and a session-only notice appears on save.
+
+Validation: `npm run build` (TypeScript and production), `node --experimental-strip-types tests/orbit.test.mjs`, and `node --experimental-strip-types tests/visual-settings.test.mjs` pass. Dataset, loader, importer and orbit module are unchanged from main. Browser visual/interaction checks were not executed; bundle-size warning remains. User-selected colors may reduce contrast.
