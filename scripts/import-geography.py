@@ -12,7 +12,7 @@ lat,lon=52.3725,4.8815
 radius=6371008.8
 clip=box(-400,-400,400,400)
 def project(x,y,z=None):
-    return (radius*math.radians(x-lon)*math.cos(math.radians(lat)), -radius*math.radians(y-lat))
+    return (radius*((x-lon)*math.pi/180)*math.cos(math.radians(lat)), -radius*((y-lat)*math.pi/180))
 def number(value):
     try:return float(str(value).replace(' m','').split(';')[0])
     except (ValueError,TypeError):return None
