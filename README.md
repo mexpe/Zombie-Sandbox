@@ -14,3 +14,8 @@ Left drag or WASD: pan. Right drag: rotation and tilt. Wheel or +/−: smooth zo
 
 ## Limits
 No backend, persistence, agents or gameplay. Entire district is loaded at once; no streaming or LOD. Geometry merge reduces draw calls but initially allocates per-building extrusions. Future thousands of agents require instancing and a simulation worker. Shadow strength adjusts directional versus ambient lighting rather than independent shadow opacity. WebGL and a pointer device are required.
+
+## V0.1.1 — Camera correction
+Yaw rotates around world Y; tilt is independent. An analytical right/up/back basis sets the quaternion without lookAt, including exactly vertical top-down. Horizontal screen right stays perpendicular to world Y, preventing lateral roll. Pan projects screen displacement onto the ground, compensating for tilt. Orthographic zoom is unchanged.
+
+Validation: `npm run build` passes TypeScript and production build. `node --experimental-strip-types tests/orbit.test.mjs` verifies every degree of a full orbit at four tilts, exact top-down, continuous orientation and pan projections at 0/90/180/270/360 degrees. Browser interaction tests were not executed. The existing bundle-size warning remains. Dataset, materials and city geometry are unchanged.
