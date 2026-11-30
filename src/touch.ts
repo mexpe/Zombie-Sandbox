@@ -16,3 +16,5 @@ export function installTouch(canvas:HTMLCanvasElement,apply:(delta:ReturnType<ty
  canvas.addEventListener('pointerup',end);canvas.addEventListener('pointercancel',end);canvas.addEventListener('lostpointercapture',end);
  return ()=>{for(const id of points.keys())if(canvas.hasPointerCapture(id))canvas.releasePointerCapture(id);points.clear();baseline=[];};
 }
+// Convert screen-space gesture to orbit target input (mouse mapping is separate).
+export function touchCameraDelta(gesture:ReturnType<typeof gestureDelta>){return {panX:-gesture.panX,panY:-gesture.panY,yaw:gesture.yaw};}
